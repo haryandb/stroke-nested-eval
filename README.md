@@ -107,6 +107,15 @@ under 10 minutes.
 - Re-running with the pinned dependencies reproduces the reported values to
   the displayed precision; small last-digit drift is possible across platforms.
 
+## License
+
+[MIT](LICENSE) — © 2026 Haryan Dwi Baharna, Ade Agung Kurniawan, and Hermanto.
+
+The licence covers the source code, the metric files, and the prediction
+artifacts in this repository. It does **not** cover the datasets: they are not
+redistributed here and remain under their own portal licences (see
+[`data/README.md`](data/README.md)).
+
 ## Contact
 
 Haryan Dwi Baharna — haryandb@gmail.com
