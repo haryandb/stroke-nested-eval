@@ -1,0 +1,709 @@
+{
+  "config": {
+    "purpose": "Perbaikan B1 review_JOIN.md: threshold argmax-F1 dipilih dari OOF data latih fold (cross-fitted), bukan pada OOF yang sama dengan yang dievaluasi",
+    "dataset": "stroke",
+    "random_state": 42,
+    "seeds_multiseed": [
+      42,
+      7,
+      123,
+      2024,
+      77
+    ],
+    "python": "3.9.6",
+    "library_versions": {
+      "numpy": "2.0.2",
+      "pandas": "2.3.3",
+      "scikit_learn": "1.6.1",
+      "scipy": "1.13.1",
+      "xgboost": "2.1.4",
+      "imbalanced_learn": "0.12.4"
+    },
+    "inputs": [
+      "metrics_nested.json",
+      "metrics.json",
+      "artifacts/preds_improved_stroke.json",
+      "artifacts/preds_baseline_stroke.json",
+      "data/stroke.csv"
+    ]
+  },
+  "ablation_crossfit": {
+    "config": {
+      "dataset": "stroke (5110 baris, 249 positif)",
+      "model": "LogisticRegression(max_iter=2000) — identik di semua kondisi",
+      "outer_cv": "StratifiedKFold(n_splits=10, shuffle=True, random_state=42)",
+      "threshold_policy": "argmax-F1 dari OOF inner 5-fold HANYA pada data latih tiap fold luar (cross-fitted); fold uji tidak menentukan threshold",
+      "conditions": {
+        "smote_global_leaky": "preprocessing global + SMOTE global (tetangga dari seluruh data termasuk fold uji); dievaluasi pada fold uji data asli — threshold kini dari inner-OOF fold latih",
+        "smote_infold": "SMOTE hanya pada data latih tiap fold (imblearn), preprocessing per fold; threshold dari inner-OOF fold latih",
+        "class_weight_no_smote": "tanpa SMOTE, LogisticRegression class_weight='balanced'; threshold dari inner-OOF fold latih"
+      },
+      "random_state": 42
+    },
+    "conditions": {
+      "smote_global_leaky": {
+        "note": "preprocessing global + SMOTE global (tetangga dari seluruh data termasuk fold uji); dievaluasi pada fold uji data asli — threshold kini dari inner-OOF fold latih",
+        "thresholds_per_fold": [
+          0.775,
+          0.77,
+          0.76,
+          0.77,
+          0.77,
+          0.78,
+          0.8,
+          0.77,
+          0.805,
+          0.815
+        ],
+        "threshold_mean": 0.7815,
+        "threshold_std": 0.017471,
+        "pooled_metrics_per_fold_threshold": {
+          "n": 5110,
+          "positives_true": 249,
+          "accuracy": 0.878082,
+          "balanced_accuracy": 0.67491,
+          "precision": 0.187291,
+          "recall": 0.449799,
+          "f1": 0.264463,
+          "roc_auc": 0.837784,
+          "pr_auc": 0.189681,
+          "mcc": 0.2343,
+          "confusion_matrix": [
+            [
+              4375,
+              486
+            ],
+            [
+              137,
+              112
+            ]
+          ]
+        },
+        "metrics_mean": {
+          "f1": 0.263711,
+          "recall": 0.448833,
+          "balanced_accuracy": 0.674426,
+          "mcc": 0.23386
+        },
+        "metrics_std": {
+          "f1": 0.053369,
+          "recall": 0.097206,
+          "balanced_accuracy": 0.047578,
+          "mcc": 0.062599
+        },
+        "runtime_seconds": 2.25
+      },
+      "smote_infold": {
+        "note": "SMOTE hanya pada data latih tiap fold (imblearn), preprocessing per fold; threshold dari inner-OOF fold latih",
+        "thresholds_per_fold": [
+          0.78,
+          0.76,
+          0.8,
+          0.715,
+          0.765,
+          0.755,
+          0.795,
+          0.755,
+          0.825,
+          0.81
+        ],
+        "threshold_mean": 0.776,
+        "threshold_std": 0.030806,
+        "pooled_metrics_per_fold_threshold": {
+          "n": 5110,
+          "positives_true": 249,
+          "accuracy": 0.877886,
+          "balanced_accuracy": 0.678617,
+          "precision": 0.189055,
+          "recall": 0.457831,
+          "f1": 0.267606,
+          "roc_auc": 0.836535,
+          "pr_auc": 0.188767,
+          "mcc": 0.238404,
+          "confusion_matrix": [
+            [
+              4372,
+              489
+            ],
+            [
+              135,
+              114
+            ]
+          ]
+        },
+        "metrics_mean": {
+          "f1": 0.265313,
+          "recall": 0.456833,
+          "balanced_accuracy": 0.678118,
+          "mcc": 0.237447
+        },
+        "metrics_std": {
+          "f1": 0.050664,
+          "recall": 0.118506,
+          "balanced_accuracy": 0.052643,
+          "mcc": 0.061313
+        },
+        "runtime_seconds": 3.27
+      },
+      "class_weight_no_smote": {
+        "note": "tanpa SMOTE, LogisticRegression class_weight='balanced'; threshold dari inner-OOF fold latih",
+        "thresholds_per_fold": [
+          0.695,
+          0.775,
+          0.76,
+          0.725,
+          0.765,
+          0.74,
+          0.77,
+          0.725,
+          0.725,
+          0.755
+        ],
+        "threshold_mean": 0.7435,
+        "threshold_std": 0.024398,
+        "pooled_metrics_per_fold_threshold": {
+          "n": 5110,
+          "positives_true": 249,
+          "accuracy": 0.866928,
+          "balanced_accuracy": 0.70715,
+          "precision": 0.189928,
+          "recall": 0.53012,
+          "f1": 0.279661,
+          "roc_auc": 0.837874,
+          "pr_auc": 0.18863,
+          "mcc": 0.260208,
+          "confusion_matrix": [
+            [
+              4298,
+              563
+            ],
+            [
+              117,
+              132
+            ]
+          ]
+        },
+        "metrics_mean": {
+          "f1": 0.280229,
+          "recall": 0.5295,
+          "balanced_accuracy": 0.706841,
+          "mcc": 0.260954
+        },
+        "metrics_std": {
+          "f1": 0.052951,
+          "recall": 0.106265,
+          "balanced_accuracy": 0.051442,
+          "mcc": 0.063931
+        },
+        "runtime_seconds": 2.65
+      }
+    },
+    "runtime_seconds": 8.18
+  },
+  "runtime_seconds_total": 76.1,
+  "generated_at": "2026-12-02T08:04:51.137914+00:00",
+  "multiseed_crossfit": {
+    "config": {
+      "dataset": "stroke",
+      "model": "XGBoost + CalibratedClassifierCV(sigmoid, cv=3) per fold (protokol lama), TANPA tuning ulang",
+      "best_params": "diambil per seed dari metrics_nested.json multiseed (RandomizedSearchCV lama, n_iter=6) — tidak search ulang",
+      "outer_cv": "StratifiedKFold(n_splits=10, shuffle=True, random_state=seed)",
+      "threshold_policy": "argmax-F1 dari OOF inner 5-fold (kalibrasi per sub-fold) HANYA pada data latih tiap fold luar",
+      "seeds": [
+        42,
+        7,
+        123,
+        2024,
+        77
+      ],
+      "random_state": 42
+    },
+    "seeds": {
+      "42": {
+        "seed": 42,
+        "best_params_from_metrics_nested": {
+          "clf__learning_rate": 0.04345454109729477,
+          "clf__max_depth": 3,
+          "clf__min_child_weight": 5,
+          "clf__n_estimators": 158,
+          "clf__subsample": 1.0
+        },
+        "thresholds_per_fold": [
+          0.1,
+          0.115,
+          0.115,
+          0.09,
+          0.115,
+          0.12,
+          0.125,
+          0.105,
+          0.12,
+          0.145
+        ],
+        "pooled_metrics_per_fold_threshold": {
+          "n": 5110,
+          "positives_true": 249,
+          "accuracy": 0.856556,
+          "balanced_accuracy": 0.730276,
+          "precision": 0.188946,
+          "recall": 0.590361,
+          "f1": 0.286271,
+          "roc_auc": 0.840081,
+          "pr_auc": 0.192014,
+          "mcc": 0.275999,
+          "confusion_matrix": [
+            [
+              4230,
+              631
+            ],
+            [
+              102,
+              147
+            ]
+          ]
+        },
+        "metrics_mean": {
+          "f1": 0.283053,
+          "recall": 0.5895,
+          "balanced_accuracy": 0.729844,
+          "mcc": 0.273933
+        },
+        "metrics_std": {
+          "f1": 0.048791,
+          "recall": 0.143081,
+          "balanced_accuracy": 0.065604,
+          "mcc": 0.068134
+        },
+        "runtime_seconds": 9.7
+      },
+      "7": {
+        "seed": 7,
+        "best_params_from_metrics_nested": {
+          "clf__learning_rate": 0.012963330578785015,
+          "clf__max_depth": 4,
+          "clf__min_child_weight": 5,
+          "clf__n_estimators": 167,
+          "clf__subsample": 0.7
+        },
+        "thresholds_per_fold": [
+          0.11,
+          0.105,
+          0.095,
+          0.11,
+          0.14,
+          0.12,
+          0.105,
+          0.1,
+          0.11,
+          0.13
+        ],
+        "pooled_metrics_per_fold_threshold": {
+          "n": 5110,
+          "positives_true": 249,
+          "accuracy": 0.849511,
+          "balanced_accuracy": 0.722763,
+          "precision": 0.179012,
+          "recall": 0.582329,
+          "f1": 0.273843,
+          "roc_auc": 0.841768,
+          "pr_auc": 0.185409,
+          "mcc": 0.262639,
+          "confusion_matrix": [
+            [
+              4196,
+              665
+            ],
+            [
+              104,
+              145
+            ]
+          ]
+        },
+        "metrics_mean": {
+          "f1": 0.274768,
+          "recall": 0.582,
+          "balanced_accuracy": 0.722595,
+          "mcc": 0.263524
+        },
+        "metrics_std": {
+          "f1": 0.036133,
+          "recall": 0.082195,
+          "balanced_accuracy": 0.039976,
+          "mcc": 0.046241
+        },
+        "runtime_seconds": 12.11
+      },
+      "123": {
+        "seed": 123,
+        "best_params_from_metrics_nested": {
+          "clf__learning_rate": 0.06103428098763377,
+          "clf__max_depth": 3,
+          "clf__min_child_weight": 3,
+          "clf__n_estimators": 276,
+          "clf__subsample": 0.85
+        },
+        "thresholds_per_fold": [
+          0.11,
+          0.11,
+          0.115,
+          0.115,
+          0.1,
+          0.145,
+          0.085,
+          0.105,
+          0.115,
+          0.115
+        ],
+        "pooled_metrics_per_fold_threshold": {
+          "n": 5110,
+          "positives_true": 249,
+          "accuracy": 0.867123,
+          "balanced_accuracy": 0.686296,
+          "precision": 0.18006,
+          "recall": 0.485944,
+          "f1": 0.262758,
+          "roc_auc": 0.829064,
+          "pr_auc": 0.188455,
+          "mcc": 0.237366,
+          "confusion_matrix": [
+            [
+              4310,
+              551
+            ],
+            [
+              128,
+              121
+            ]
+          ]
+        },
+        "metrics_mean": {
+          "f1": 0.262744,
+          "recall": 0.485833,
+          "balanced_accuracy": 0.686243,
+          "mcc": 0.238895
+        },
+        "metrics_std": {
+          "f1": 0.064014,
+          "recall": 0.148637,
+          "balanced_accuracy": 0.067644,
+          "mcc": 0.078987
+        },
+        "runtime_seconds": 14.84
+      },
+      "2024": {
+        "seed": 2024,
+        "best_params_from_metrics_nested": {
+          "clf__learning_rate": 0.022810738929844372,
+          "clf__max_depth": 4,
+          "clf__min_child_weight": 5,
+          "clf__n_estimators": 318,
+          "clf__subsample": 0.7
+        },
+        "thresholds_per_fold": [
+          0.125,
+          0.125,
+          0.15,
+          0.1,
+          0.11,
+          0.09,
+          0.09,
+          0.105,
+          0.13,
+          0.09
+        ],
+        "pooled_metrics_per_fold_threshold": {
+          "n": 5110,
+          "positives_true": 249,
+          "accuracy": 0.861448,
+          "balanced_accuracy": 0.692839,
+          "precision": 0.177215,
+          "recall": 0.506024,
+          "f1": 0.2625,
+          "roc_auc": 0.83841,
+          "pr_auc": 0.201347,
+          "mcc": 0.239925,
+          "confusion_matrix": [
+            [
+              4276,
+              585
+            ],
+            [
+              123,
+              126
+            ]
+          ]
+        },
+        "metrics_mean": {
+          "f1": 0.260117,
+          "recall": 0.507167,
+          "balanced_accuracy": 0.693414,
+          "mcc": 0.239485
+        },
+        "metrics_std": {
+          "f1": 0.057395,
+          "recall": 0.150252,
+          "balanced_accuracy": 0.067314,
+          "mcc": 0.073862
+        },
+        "runtime_seconds": 17.5
+      },
+      "77": {
+        "seed": 77,
+        "best_params_from_metrics_nested": {
+          "clf__learning_rate": 0.01606144110811901,
+          "clf__max_depth": 3,
+          "clf__min_child_weight": 3,
+          "clf__n_estimators": 267,
+          "clf__subsample": 0.85
+        },
+        "thresholds_per_fold": [
+          0.125,
+          0.11,
+          0.135,
+          0.105,
+          0.105,
+          0.12,
+          0.11,
+          0.125,
+          0.135,
+          0.13
+        ],
+        "pooled_metrics_per_fold_threshold": {
+          "n": 5110,
+          "positives_true": 249,
+          "accuracy": 0.854599,
+          "balanced_accuracy": 0.721627,
+          "precision": 0.183333,
+          "recall": 0.574297,
+          "f1": 0.27794,
+          "roc_auc": 0.841346,
+          "pr_auc": 0.19419,
+          "mcc": 0.265353,
+          "confusion_matrix": [
+            [
+              4224,
+              637
+            ],
+            [
+              106,
+              143
+            ]
+          ]
+        },
+        "metrics_mean": {
+          "f1": 0.277187,
+          "recall": 0.574,
+          "balanced_accuracy": 0.721478,
+          "mcc": 0.264848
+        },
+        "metrics_std": {
+          "f1": 0.059842,
+          "recall": 0.133881,
+          "balanced_accuracy": 0.068071,
+          "mcc": 0.079003
+        },
+        "runtime_seconds": 13.75
+      }
+    },
+    "summary_pooled_per_seed": {
+      "f1": {
+        "mean": 0.272662,
+        "std": 0.009119,
+        "min": 0.2625,
+        "max": 0.286271,
+        "values_per_seed": [
+          0.286271,
+          0.273843,
+          0.262758,
+          0.2625,
+          0.27794
+        ]
+      },
+      "recall": {
+        "mean": 0.547791,
+        "std": 0.043075,
+        "min": 0.485944,
+        "max": 0.590361,
+        "values_per_seed": [
+          0.590361,
+          0.582329,
+          0.485944,
+          0.506024,
+          0.574297
+        ]
+      },
+      "balanced_accuracy": {
+        "mean": 0.71076,
+        "std": 0.017679,
+        "min": 0.686296,
+        "max": 0.730276,
+        "values_per_seed": [
+          0.730276,
+          0.722763,
+          0.686296,
+          0.692839,
+          0.721627
+        ]
+      },
+      "mcc": {
+        "mean": 0.256256,
+        "std": 0.015079,
+        "min": 0.237366,
+        "max": 0.275999,
+        "values_per_seed": [
+          0.275999,
+          0.262639,
+          0.237366,
+          0.239925,
+          0.265353
+        ]
+      },
+      "roc_auc": {
+        "mean": 0.838134,
+        "std": 0.004683,
+        "min": 0.829064,
+        "max": 0.841768,
+        "values_per_seed": [
+          0.840081,
+          0.841768,
+          0.829064,
+          0.83841,
+          0.841346
+        ]
+      },
+      "pr_auc": {
+        "mean": 0.192283,
+        "std": 0.005436,
+        "min": 0.185409,
+        "max": 0.201347,
+        "values_per_seed": [
+          0.192014,
+          0.185409,
+          0.188455,
+          0.201347,
+          0.19419
+        ]
+      }
+    },
+    "runtime_seconds": 67.9
+  },
+  "mcnemar_threshold_only": {
+    "source": "artifacts/preds_improved_stroke.json + preds_baseline_stroke.json (test set 1022 baris, 62 positif)",
+    "threshold_only_same_model": {
+      "label": "McNemar THRESHOLD-ONLY — XGBoost @t=0.5 vs XGBoost @t protokol (model & kalibrasi identik, hanya threshold berbeda)",
+      "b_t05_better": 138,
+      "c_protocol_better": 39,
+      "n_discordant": 177,
+      "chi2_yates": 54.259887,
+      "p_yates": 0.0,
+      "p_exact_binomial": 0.0,
+      "review_M1_derived_yates": 54.26,
+      "note": "review M1 memperkirakan χ² Yates ≈ 54,26 dari confusion matrix; angka di atas dihitung per sampel dari artefak prediksi"
+    },
+    "two_models_rf_vs_xgb_protocol": {
+      "label": "McNemar DUA MODEL — RF baseline leaky @0.5 vs XGBoost protokol (model, kalibrasi, dan threshold berbeda — angka lama naskah)",
+      "b_baseline_better": 138,
+      "c_protocol_better": 38,
+      "n_discordant": 176,
+      "chi2_yates": 55.6875,
+      "p_yates": 0.0,
+      "p_exact_binomial": 0.0,
+      "naskah_claimed_yates": 55.69,
+      "metrics_json_yates_recheck": 55.6875
+    },
+    "runtime_seconds": 0.01
+  },
+  "claims_comparison": {
+    "claim1_nested_menurunkan_f1": {
+      "naskah": "nested cross-validasi menurunkan F1 0,006–0,017 dibanding run non-nested (Kesimpulan; paragraf Hasil nested)",
+      "old_method": "nested pooled OOF vs OOF in-sample non-nested (threshold dipilih pada OOF yang sama -> pembanding optimistik)",
+      "old_deltas_per_family": {
+        "logistic_regression": 0.015776,
+        "random_forest": 0.00741,
+        "xgboost": 0.011654
+      },
+      "old_range": [
+        0.00741,
+        0.015776
+      ],
+      "new_method": "nested pooled OOF (out-of-sample, lama) vs multiseed CROSS-FITTED pooled per seed (out-of-sample, baru); XGBoost saja, hyperparam tetap best_params lama",
+      "nested_xgb_pooled_f1": 0.268248,
+      "nested_xgb_mean_f1": 0.26934,
+      "new_multiseed_crossfit_f1_per_seed": {
+        "42": 0.286271,
+        "7": 0.273843,
+        "123": 0.262758,
+        "2024": 0.2625,
+        "77": 0.27794
+      },
+      "new_deltas_nested_minus_crossfit": {
+        "42": -0.018023,
+        "7": -0.005595,
+        "123": 0.00549,
+        "2024": 0.005748,
+        "77": -0.009692
+      },
+      "new_range": [
+        -0.018023,
+        0.005748
+      ]
+    },
+    "claim2_ablasi_menolak": {
+      "naskah": "ablasi menolak dugaan: F1 SMOTE global (0,2744) < SMOTE in-fold (0,2779) < class_weight (0,2843)",
+      "old_insample_f1": {
+        "smote_global_leaky": 0.274424,
+        "smote_infold": 0.277937,
+        "class_weight_no_smote": 0.284304
+      },
+      "old_order_low_to_high": [
+        "smote_global_leaky",
+        "smote_infold",
+        "class_weight_no_smote"
+      ],
+      "old_gap_max_minus_min": 0.00988,
+      "new_crossfit_f1": {
+        "smote_global_leaky": 0.264463,
+        "smote_infold": 0.267606,
+        "class_weight_no_smote": 0.279661
+      },
+      "new_order_low_to_high": [
+        "smote_global_leaky",
+        "smote_infold",
+        "class_weight_no_smote"
+      ],
+      "new_gap_max_minus_min": 0.015198,
+      "order_unchanged": true
+    },
+    "claim3_multiseed_stabil": {
+      "naskah": "multi-seed F1 stabil 0,2801 ± 0,0060 (rentang 0,2708–0,2892)",
+      "old_insample": {
+        "mean": 0.280132,
+        "std": 0.006038,
+        "min": 0.270833,
+        "max": 0.289238,
+        "values": [
+          0.282464,
+          0.277457,
+          0.270833,
+          0.289238,
+          0.280669
+        ]
+      },
+      "new_crossfit": {
+        "mean": 0.272662,
+        "std": 0.009119,
+        "min": 0.2625,
+        "max": 0.286271,
+        "values_per_seed": [
+          0.286271,
+          0.273843,
+          0.262758,
+          0.2625,
+          0.27794
+        ]
+      },
+      "std_ratio_new_over_old": 1.510268,
+      "mean_shift_new_minus_old": -0.00747
+    }
+  }
+}

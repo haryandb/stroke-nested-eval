@@ -1,0 +1,10 @@
+# Datasets are not redistributed (portal licence restricts it) — see data/README.md
+data/*.csv
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS
+.DS_Store

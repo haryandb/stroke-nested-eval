@@ -1,0 +1,7 @@
+# Versions used for every run reported in the manuscript (Python 3.9.6)
+numpy==2.0.2
+pandas==2.3.3
+scikit-learn==1.6.1
+scipy==1.13.1
+xgboost==2.1.4
+imbalanced-learn==0.12.4

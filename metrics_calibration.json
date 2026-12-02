@@ -1,0 +1,142 @@
+{
+  "generated_at": "2026-12-02T07:56:18.489931+00:00",
+  "config": {
+    "dataset": "stroke",
+    "model": "XGBoost (FoldBalancedXGBClassifier) — best_params dari metrics.json improved.stroke.models.xgboost.best_params (tanpa tuning ulang)",
+    "best_params": {
+      "clf__colsample_bytree": 1.0,
+      "clf__learning_rate": 0.010725209743171997,
+      "clf__max_depth": 4,
+      "clf__min_child_weight": 3,
+      "clf__n_estimators": 393,
+      "clf__subsample": 0.85
+    },
+    "variants": [
+      "raw",
+      "calibrated"
+    ],
+    "calibration": "CalibratedClassifierCV(method='sigmoid', cv=3)",
+    "oof_cv": "StratifiedKFold(n_splits=5, shuffle=True, random_state=42) pada 80% data latih",
+    "holdout": "test_indices dari artifacts/preds_improved_stroke.json (split identik baseline), train = indeks lainnya",
+    "threshold": "argmax F1 pada OOF varian masing-masing (in-sample), juga dilaporkan F1 pada 0.5",
+    "ece": "10 bin equal-width, |mean(y)-mean(p)| per bin",
+    "bootstrap": "2000 replicate pasangan, percentile 95%, random_state=42",
+    "random_state": 42,
+    "n_samples": 5110,
+    "n_train": 4088,
+    "n_test": 1022
+  },
+  "variants": {
+    "raw": {
+      "calibration": "tanpa kalibrasi (probabilitas mentah XGBoost)",
+      "threshold_argmax_f1_oof": 0.625,
+      "oof": {
+        "n": 4088,
+        "positives": 187,
+        "brier": 0.134156,
+        "ece_10bin": 0.213943,
+        "roc_auc": 0.821995,
+        "pr_auc": 0.155457,
+        "threshold": 0.625,
+        "f1_at_threshold": 0.246944,
+        "threshold_05": 0.5,
+        "f1_at_0_5": 0.232889
+      },
+      "holdout": {
+        "n": 1022,
+        "positives": 62,
+        "brier": 0.134276,
+        "ece_10bin": 0.209688,
+        "roc_auc": 0.844254,
+        "pr_auc": 0.260063,
+        "threshold": 0.625,
+        "f1_at_threshold": 0.318584,
+        "threshold_05": 0.5,
+        "f1_at_0_5": 0.282958
+      }
+    },
+    "calibrated": {
+      "calibration": "CalibratedClassifierCV(method='sigmoid', cv=3)",
+      "threshold_argmax_f1_oof": 0.11,
+      "oof": {
+        "n": 4088,
+        "positives": 187,
+        "brier": 0.040652,
+        "ece_10bin": 0.004013,
+        "roc_auc": 0.821421,
+        "pr_auc": 0.155936,
+        "threshold": 0.11,
+        "f1_at_threshold": 0.248649,
+        "threshold_05": 0.5,
+        "f1_at_0_5": 0.0
+      },
+      "holdout": {
+        "n": 1022,
+        "positives": 62,
+        "brier": 0.051432,
+        "ece_10bin": 0.015014,
+        "roc_auc": 0.849798,
+        "pr_auc": 0.259723,
+        "threshold": 0.11,
+        "f1_at_threshold": 0.306931,
+        "threshold_05": 0.5,
+        "f1_at_0_5": 0.0
+      }
+    }
+  },
+  "differences_calibrated_minus_raw": {
+    "oof": {
+      "brier": {
+        "delta_point": -0.093504,
+        "ci95_lo": -0.100382,
+        "ci95_hi": -0.086275,
+        "n_boot": 2000,
+        "significant_at_05": true,
+        "delta_raw_to_cal": -0.093504
+      },
+      "ece_10bin": {
+        "delta_point": -0.20993,
+        "ci95_lo": -0.217701,
+        "ci95_hi": -0.19739,
+        "n_boot": 2000,
+        "significant_at_05": true,
+        "delta_raw_to_cal": -0.20993
+      },
+      "roc_auc_delta": -0.000574,
+      "pr_auc_delta": 0.000479,
+      "f1_at_threshold_delta": 0.001705,
+      "f1_at_0_5_delta": -0.232889
+    },
+    "holdout": {
+      "brier": {
+        "delta_point": -0.082844,
+        "ci95_lo": -0.098083,
+        "ci95_hi": -0.067681,
+        "n_boot": 2000,
+        "significant_at_05": true,
+        "delta_raw_to_cal": -0.082844
+      },
+      "ece_10bin": {
+        "delta_point": -0.194674,
+        "ci95_lo": -0.220417,
+        "ci95_hi": -0.163943,
+        "n_boot": 2000,
+        "significant_at_05": true,
+        "delta_raw_to_cal": -0.194674
+      },
+      "roc_auc_delta": 0.005544,
+      "pr_auc_delta": -0.00034,
+      "f1_at_threshold_delta": -0.011653,
+      "f1_at_0_5_delta": -0.282958
+    }
+  },
+  "conclusion": {
+    "verdict": "terbukti",
+    "brier_lower_both_sets": true,
+    "ece_lower_both_sets": true,
+    "brier_delta_significant_both_sets": true,
+    "ece_delta_significant_both_sets": true,
+    "text": "Selisih calibrated−raw Brier: OOF -0.093504 (95% CI -0.100382..-0.086275), holdout -0.082844 (95% CI -0.098083..-0.067681); ECE-10: OOF -0.209930, holdout -0.194674. Status klaim kalibrasi: terbukti."
+  },
+  "runtime_seconds": 4.11
+}

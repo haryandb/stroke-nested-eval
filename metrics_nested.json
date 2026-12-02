@@ -1,0 +1,1109 @@
+{
+  "nested": {
+    "config": {
+      "dataset": "stroke (5110 baris, 249 positif / 4,87%)",
+      "outer_cv": "StratifiedKFold(n_splits=5, shuffle=True, random_state=42)",
+      "inner_tuning": "RandomizedSearchCV(n_iter=6, StratifiedKFold(3, shuffle, rs=42), scoring=roc_auc) di DALAM tiap fold training",
+      "families": [
+        "logistic_regression",
+        "random_forest",
+        "xgboost"
+      ],
+      "family_selection": "inner ROC-AUC terbaik per outer fold",
+      "calibration": "CalibratedClassifierCV(method='sigmoid', cv=3) — dilatih hanya pada data training fold",
+      "threshold": "argmax F1 pada OOF data training fold (3-fold internal)",
+      "random_state": 42,
+      "n_samples": 5110,
+      "n_positive": 249
+    },
+    "per_model": {
+      "logistic_regression": {
+        "n_folds": 5,
+        "thresholds_per_fold": [
+          0.105,
+          0.13,
+          0.105,
+          0.11,
+          0.12
+        ],
+        "metrics_mean": {
+          "accuracy": 0.86047,
+          "balanced_accuracy": 0.697903,
+          "precision": 0.177614,
+          "recall": 0.517796,
+          "f1": 0.263982,
+          "specificity": 0.878009,
+          "roc_auc": 0.836539,
+          "pr_auc": 0.19383,
+          "mcc": 0.243722
+        },
+        "metrics_std": {
+          "accuracy": 0.007312,
+          "balanced_accuracy": 0.039344,
+          "precision": 0.017164,
+          "recall": 0.087429,
+          "f1": 0.030008,
+          "specificity": 0.01099,
+          "roc_auc": 0.02045,
+          "pr_auc": 0.036082,
+          "mcc": 0.041151
+        },
+        "confusion_matrix_aggregate": [
+          [
+            4268,
+            593
+          ],
+          [
+            120,
+            129
+          ]
+        ],
+        "metrics_pooled_oof_per_fold_threshold": {
+          "n": 5110,
+          "positives_true": 249,
+          "accuracy": 0.86047,
+          "balanced_accuracy": 0.69804,
+          "precision": 0.17867,
+          "recall": 0.518072,
+          "f1": 0.265705,
+          "roc_auc": 0.836429,
+          "pr_auc": 0.181222,
+          "mcc": 0.244819,
+          "confusion_matrix": [
+            [
+              4268,
+              593
+            ],
+            [
+              120,
+              129
+            ]
+          ]
+        },
+        "per_fold_threshold_f1_train_oof": [
+          0.105,
+          0.13,
+          0.105,
+          0.11,
+          0.12
+        ],
+        "per_fold_best_params": [
+          {
+            "clf__C": 0.04207988669606638
+          },
+          {
+            "clf__C": 2.481040974867813
+          },
+          {
+            "clf__C": 0.042070539502879395
+          },
+          {
+            "clf__C": 0.04207988669606638
+          },
+          {
+            "clf__C": 0.04207988669606638
+          }
+        ],
+        "per_fold_inner_best_roc_auc": [
+          0.835724,
+          0.842861,
+          0.839539,
+          0.830564,
+          0.844879
+        ]
+      },
+      "random_forest": {
+        "n_folds": 5,
+        "thresholds_per_fold": [
+          0.09,
+          0.075,
+          0.075,
+          0.085,
+          0.085
+        ],
+        "metrics_mean": {
+          "accuracy": 0.845597,
+          "balanced_accuracy": 0.699572,
+          "precision": 0.166934,
+          "recall": 0.537796,
+          "f1": 0.254582,
+          "specificity": 0.861348,
+          "roc_auc": 0.831332,
+          "pr_auc": 0.178508,
+          "mcc": 0.236462
+        },
+        "metrics_std": {
+          "accuracy": 0.013235,
+          "balanced_accuracy": 0.032962,
+          "precision": 0.024553,
+          "recall": 0.058413,
+          "f1": 0.034751,
+          "specificity": 0.012128,
+          "roc_auc": 0.019217,
+          "pr_auc": 0.022725,
+          "mcc": 0.042672
+        },
+        "confusion_matrix_aggregate": [
+          [
+            4187,
+            674
+          ],
+          [
+            115,
+            134
+          ]
+        ],
+        "metrics_pooled_oof_per_fold_threshold": {
+          "n": 5110,
+          "positives_true": 249,
+          "accuracy": 0.845597,
+          "balanced_accuracy": 0.699749,
+          "precision": 0.165842,
+          "recall": 0.538153,
+          "f1": 0.253548,
+          "roc_auc": 0.825141,
+          "pr_auc": 0.165792,
+          "mcc": 0.235742,
+          "confusion_matrix": [
+            [
+              4187,
+              674
+            ],
+            [
+              115,
+              134
+            ]
+          ]
+        },
+        "per_fold_threshold_f1_train_oof": [
+          0.09,
+          0.075,
+          0.075,
+          0.085,
+          0.085
+        ],
+        "per_fold_best_params": [
+          {
+            "clf__max_depth": 10,
+            "clf__max_features": 0.5,
+            "clf__min_samples_leaf": 4,
+            "clf__n_estimators": 314
+          },
+          {
+            "clf__max_depth": 20,
+            "clf__max_features": 0.5,
+            "clf__min_samples_leaf": 4,
+            "clf__n_estimators": 249
+          },
+          {
+            "clf__max_depth": 10,
+            "clf__max_features": 0.5,
+            "clf__min_samples_leaf": 4,
+            "clf__n_estimators": 314
+          },
+          {
+            "clf__max_depth": 10,
+            "clf__max_features": 0.5,
+            "clf__min_samples_leaf": 4,
+            "clf__n_estimators": 314
+          },
+          {
+            "clf__max_depth": 10,
+            "clf__max_features": 0.5,
+            "clf__min_samples_leaf": 4,
+            "clf__n_estimators": 314
+          }
+        ],
+        "per_fold_inner_best_roc_auc": [
+          0.832123,
+          0.839982,
+          0.822047,
+          0.824969,
+          0.826424
+        ]
+      },
+      "xgboost": {
+        "n_folds": 5,
+        "thresholds_per_fold": [
+          0.115,
+          0.07,
+          0.11,
+          0.085,
+          0.095
+        ],
+        "metrics_mean": {
+          "accuracy": 0.843053,
+          "balanced_accuracy": 0.723103,
+          "precision": 0.174963,
+          "recall": 0.590204,
+          "f1": 0.26934,
+          "specificity": 0.856001,
+          "roc_auc": 0.840856,
+          "pr_auc": 0.206795,
+          "mcc": 0.259365
+        },
+        "metrics_std": {
+          "accuracy": 0.016807,
+          "balanced_accuracy": 0.028947,
+          "precision": 0.021412,
+          "recall": 0.058514,
+          "f1": 0.029332,
+          "specificity": 0.018071,
+          "roc_auc": 0.017097,
+          "pr_auc": 0.039323,
+          "mcc": 0.035517
+        },
+        "confusion_matrix_aggregate": [
+          [
+            4161,
+            700
+          ],
+          [
+            102,
+            147
+          ]
+        ],
+        "metrics_pooled_oof_per_fold_threshold": {
+          "n": 5110,
+          "positives_true": 249,
+          "accuracy": 0.843053,
+          "balanced_accuracy": 0.723179,
+          "precision": 0.173554,
+          "recall": 0.590361,
+          "f1": 0.268248,
+          "roc_auc": 0.83094,
+          "pr_auc": 0.185701,
+          "mcc": 0.258432,
+          "confusion_matrix": [
+            [
+              4161,
+              700
+            ],
+            [
+              102,
+              147
+            ]
+          ]
+        },
+        "per_fold_threshold_f1_train_oof": [
+          0.115,
+          0.07,
+          0.11,
+          0.085,
+          0.095
+        ],
+        "per_fold_best_params": [
+          {
+            "clf__learning_rate": 0.04345454109729477,
+            "clf__max_depth": 3,
+            "clf__min_child_weight": 5,
+            "clf__n_estimators": 158,
+            "clf__subsample": 1.0
+          },
+          {
+            "clf__learning_rate": 0.01855998084649059,
+            "clf__max_depth": 7,
+            "clf__min_child_weight": 1,
+            "clf__n_estimators": 121,
+            "clf__subsample": 0.7
+          },
+          {
+            "clf__learning_rate": 0.04345454109729477,
+            "clf__max_depth": 3,
+            "clf__min_child_weight": 5,
+            "clf__n_estimators": 158,
+            "clf__subsample": 1.0
+          },
+          {
+            "clf__learning_rate": 0.01855998084649059,
+            "clf__max_depth": 7,
+            "clf__min_child_weight": 1,
+            "clf__n_estimators": 121,
+            "clf__subsample": 0.7
+          },
+          {
+            "clf__learning_rate": 0.04345454109729477,
+            "clf__max_depth": 3,
+            "clf__min_child_weight": 5,
+            "clf__n_estimators": 158,
+            "clf__subsample": 1.0
+          }
+        ],
+        "per_fold_inner_best_roc_auc": [
+          0.832128,
+          0.838595,
+          0.825995,
+          0.828009,
+          0.833502
+        ]
+      }
+    },
+    "selected_per_fold": {
+      "n_folds": 5,
+      "thresholds_per_fold": [
+        0.105,
+        0.13,
+        0.105,
+        0.11,
+        0.12
+      ],
+      "metrics_mean": {
+        "accuracy": 0.86047,
+        "balanced_accuracy": 0.697903,
+        "precision": 0.177614,
+        "recall": 0.517796,
+        "f1": 0.263982,
+        "specificity": 0.878009,
+        "roc_auc": 0.836539,
+        "pr_auc": 0.19383,
+        "mcc": 0.243722
+      },
+      "metrics_std": {
+        "accuracy": 0.007312,
+        "balanced_accuracy": 0.039344,
+        "precision": 0.017164,
+        "recall": 0.087429,
+        "f1": 0.030008,
+        "specificity": 0.01099,
+        "roc_auc": 0.02045,
+        "pr_auc": 0.036082,
+        "mcc": 0.041151
+      },
+      "confusion_matrix_aggregate": [
+        [
+          4268,
+          593
+        ],
+        [
+          120,
+          129
+        ]
+      ],
+      "metrics_pooled_oof_per_fold_threshold": {
+        "n": 5110,
+        "positives_true": 249,
+        "accuracy": 0.86047,
+        "balanced_accuracy": 0.69804,
+        "precision": 0.17867,
+        "recall": 0.518072,
+        "f1": 0.265705,
+        "roc_auc": 0.836429,
+        "pr_auc": 0.181222,
+        "mcc": 0.244819,
+        "confusion_matrix": [
+          [
+            4268,
+            593
+          ],
+          [
+            120,
+            129
+          ]
+        ]
+      },
+      "per_fold_threshold_f1_train_oof": [
+        0.105,
+        0.13,
+        0.105,
+        0.11,
+        0.12
+      ],
+      "per_fold_best_params": [
+        {
+          "clf__C": 0.04207988669606638
+        },
+        {
+          "clf__C": 2.481040974867813
+        },
+        {
+          "clf__C": 0.042070539502879395
+        },
+        {
+          "clf__C": 0.04207988669606638
+        },
+        {
+          "clf__C": 0.04207988669606638
+        }
+      ],
+      "per_fold_inner_best_roc_auc": [
+        0.835724,
+        0.842861,
+        0.839539,
+        0.830564,
+        0.844879
+      ],
+      "families_selected_per_fold": [
+        "logistic_regression",
+        "logistic_regression",
+        "logistic_regression",
+        "logistic_regression",
+        "logistic_regression"
+      ]
+    },
+    "family_selection_counts": {
+      "logistic_regression": 5,
+      "random_forest": 0,
+      "xgboost": 0
+    },
+    "runtime_seconds": 80.81
+  },
+  "runtime_seconds_total": 100.05,
+  "generated_at": "2026-11-29T12:17:04.592739+00:00",
+  "ablation_smote": {
+    "config": {
+      "dataset": "stroke",
+      "cv": "StratifiedKFold(n_splits=10, shuffle=True, random_state=42)",
+      "model": "LogisticRegression(max_iter=2000) — identik di semua kondisi",
+      "conditions": {
+        "smote_global_leaky": "SMOTE + preprocessing SEBELUM fold (leakage)",
+        "smote_infold": "SMOTE hanya di fold training",
+        "class_weight_no_smote": "tanpa SMOTE, class_weight='balanced'"
+      },
+      "random_state": 42
+    },
+    "conditions": {
+      "smote_global_leaky": {
+        "note": "preprocessing global + SMOTE global (tetangga dari seluruh data termasuk fold uji); dievaluasi pada fold uji data asli",
+        "threshold_opt_f1_pooled_oof": 0.76,
+        "oof_metrics_t05": {
+          "threshold": 0.5,
+          "n": 5110,
+          "positives_true": 249,
+          "positives_predicted": 1447,
+          "accuracy": 0.745597,
+          "balanced_accuracy": 0.769119,
+          "precision": 0.136835,
+          "recall": 0.795181,
+          "f1": 0.233491,
+          "specificity": 0.743057,
+          "roc_auc": 0.837784,
+          "pr_auc": 0.189681,
+          "mcc": 0.257208,
+          "confusion_matrix": [
+            [
+              3612,
+              1249
+            ],
+            [
+              51,
+              198
+            ]
+          ]
+        },
+        "oof_metrics_t_opt_f1": {
+          "threshold": 0.76,
+          "n": 5110,
+          "positives_true": 249,
+          "positives_predicted": 662,
+          "accuracy": 0.870646,
+          "balanced_accuracy": 0.695768,
+          "precision": 0.188822,
+          "recall": 0.502008,
+          "f1": 0.274424,
+          "specificity": 0.889529,
+          "roc_auc": 0.837784,
+          "pr_auc": 0.189681,
+          "mcc": 0.251029,
+          "confusion_matrix": [
+            [
+              4324,
+              537
+            ],
+            [
+              124,
+              125
+            ]
+          ]
+        },
+        "per_fold_mean_at_t_opt_f1": {
+          "f1": 0.274161,
+          "recall": 0.501333,
+          "balanced_accuracy": 0.695432,
+          "pr_auc": 0.215396
+        },
+        "per_fold_std_at_t_opt_f1": {
+          "f1": 0.048958,
+          "recall": 0.096,
+          "balanced_accuracy": 0.04842,
+          "pr_auc": 0.046691
+        }
+      },
+      "smote_infold": {
+        "note": "SMOTE hanya pada data training tiap fold (imblearn), preprocessing per fold",
+        "threshold_opt_f1_pooled_oof": 0.82,
+        "oof_metrics_t05": {
+          "threshold": 0.5,
+          "n": 5110,
+          "positives_true": 249,
+          "positives_predicted": 1452,
+          "accuracy": 0.743053,
+          "balanced_accuracy": 0.760161,
+          "precision": 0.133609,
+          "recall": 0.779116,
+          "f1": 0.228101,
+          "specificity": 0.741206,
+          "roc_auc": 0.836535,
+          "pr_auc": 0.188767,
+          "mcc": 0.248387,
+          "confusion_matrix": [
+            [
+              3603,
+              1258
+            ],
+            [
+              55,
+              194
+            ]
+          ]
+        },
+        "oof_metrics_t_opt_f1": {
+          "threshold": 0.82,
+          "n": 5110,
+          "positives_true": 249,
+          "positives_predicted": 449,
+          "accuracy": 0.90137,
+          "balanced_accuracy": 0.658573,
+          "precision": 0.216036,
+          "recall": 0.389558,
+          "f1": 0.277937,
+          "specificity": 0.927587,
+          "roc_auc": 0.836535,
+          "pr_auc": 0.188767,
+          "mcc": 0.241189,
+          "confusion_matrix": [
+            [
+              4509,
+              352
+            ],
+            [
+              152,
+              97
+            ]
+          ]
+        },
+        "per_fold_mean_at_t_opt_f1": {
+          "f1": 0.279595,
+          "recall": 0.388833,
+          "balanced_accuracy": 0.658212,
+          "pr_auc": 0.217555
+        },
+        "per_fold_std_at_t_opt_f1": {
+          "f1": 0.065102,
+          "recall": 0.084077,
+          "balanced_accuracy": 0.045534,
+          "pr_auc": 0.047639
+        }
+      },
+      "class_weight_no_smote": {
+        "note": "tanpa SMOTE, LogisticRegression class_weight='balanced'",
+        "threshold_opt_f1_pooled_oof": 0.725,
+        "oof_metrics_t05": {
+          "threshold": 0.5,
+          "n": 5110,
+          "positives_true": 249,
+          "positives_predicted": 1489,
+          "accuracy": 0.737378,
+          "balanced_accuracy": 0.764799,
+          "precision": 0.132975,
+          "recall": 0.795181,
+          "f1": 0.227848,
+          "specificity": 0.734417,
+          "roc_auc": 0.837874,
+          "pr_auc": 0.18863,
+          "mcc": 0.250927,
+          "confusion_matrix": [
+            [
+              3570,
+              1291
+            ],
+            [
+              51,
+              198
+            ]
+          ]
+        },
+        "oof_metrics_t_opt_f1": {
+          "threshold": 0.725,
+          "n": 5110,
+          "positives_true": 249,
+          "positives_predicted": 764,
+          "accuracy": 0.858121,
+          "balanced_accuracy": 0.725384,
+          "precision": 0.188482,
+          "recall": 0.578313,
+          "f1": 0.284304,
+          "specificity": 0.872454,
+          "roc_auc": 0.837874,
+          "pr_auc": 0.18863,
+          "mcc": 0.27216,
+          "confusion_matrix": [
+            [
+              4241,
+              620
+            ],
+            [
+              105,
+              144
+            ]
+          ]
+        },
+        "per_fold_mean_at_t_opt_f1": {
+          "f1": 0.284327,
+          "recall": 0.5775,
+          "balanced_accuracy": 0.724979,
+          "pr_auc": 0.214631
+        },
+        "per_fold_std_at_t_opt_f1": {
+          "f1": 0.043212,
+          "recall": 0.089868,
+          "balanced_accuracy": 0.045838,
+          "pr_auc": 0.045614
+        }
+      }
+    },
+    "runtime_seconds": 1.5
+  },
+  "multiseed": {
+    "config": {
+      "protocol": "eval_improved.py versi ringkas: XGBoost + RandomizedSearchCV(n_iter=6, inner StratifiedKFold(3)) + CalibratedClassifierCV(sigmoid, cv=3) per fold + threshold argmax-F1 dari OOF 10-fold",
+      "dataset": "stroke",
+      "outer_cv": "StratifiedKFold(n_splits=10, shuffle=True, random_state=seed)",
+      "seeds": [
+        42,
+        7,
+        123,
+        2024,
+        77
+      ],
+      "note": "seed mengendalikan shuffle CV, random_state pencarian & XGBoost"
+    },
+    "seeds": {
+      "42": {
+        "seed": 42,
+        "inner_best_roc_auc": 0.839681,
+        "threshold_opt_f1": 0.11,
+        "best_params": {
+          "clf__learning_rate": 0.04345454109729477,
+          "clf__max_depth": 3,
+          "clf__min_child_weight": 5,
+          "clf__n_estimators": 158,
+          "clf__subsample": 1.0
+        },
+        "oof_metrics_t05": {
+          "threshold": 0.5,
+          "n": 5110,
+          "positives_true": 249,
+          "positives_predicted": 0,
+          "accuracy": 0.951272,
+          "balanced_accuracy": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "specificity": 1.0,
+          "roc_auc": 0.840081,
+          "pr_auc": 0.192014,
+          "mcc": 0.0,
+          "confusion_matrix": [
+            [
+              4861,
+              0
+            ],
+            [
+              249,
+              0
+            ]
+          ]
+        },
+        "oof_metrics_t_opt_f1": {
+          "threshold": 0.11,
+          "n": 5110,
+          "positives_true": 249,
+          "positives_predicted": 806,
+          "accuracy": 0.851859,
+          "balanced_accuracy": 0.731618,
+          "precision": 0.184864,
+          "recall": 0.598394,
+          "f1": 0.282464,
+          "specificity": 0.864843,
+          "roc_auc": 0.840081,
+          "pr_auc": 0.192014,
+          "mcc": 0.273628,
+          "confusion_matrix": [
+            [
+              4204,
+              657
+            ],
+            [
+              100,
+              149
+            ]
+          ]
+        },
+        "runtime_seconds": 3.11
+      },
+      "7": {
+        "seed": 7,
+        "inner_best_roc_auc": 0.83906,
+        "threshold_opt_f1": 0.14,
+        "best_params": {
+          "clf__learning_rate": 0.012963330578785015,
+          "clf__max_depth": 4,
+          "clf__min_child_weight": 5,
+          "clf__n_estimators": 167,
+          "clf__subsample": 0.7
+        },
+        "oof_metrics_t05": {
+          "threshold": 0.5,
+          "n": 5110,
+          "positives_true": 249,
+          "positives_predicted": 0,
+          "accuracy": 0.951272,
+          "balanced_accuracy": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "specificity": 1.0,
+          "roc_auc": 0.841768,
+          "pr_auc": 0.185409,
+          "mcc": 0.0,
+          "confusion_matrix": [
+            [
+              4861,
+              0
+            ],
+            [
+              249,
+              0
+            ]
+          ]
+        },
+        "oof_metrics_t_opt_f1": {
+          "threshold": 0.14,
+          "n": 5110,
+          "positives_true": 249,
+          "positives_predicted": 616,
+          "accuracy": 0.877691,
+          "balanced_accuracy": 0.689946,
+          "precision": 0.194805,
+          "recall": 0.481928,
+          "f1": 0.277457,
+          "specificity": 0.897963,
+          "roc_auc": 0.841768,
+          "pr_auc": 0.185409,
+          "mcc": 0.251197,
+          "confusion_matrix": [
+            [
+              4365,
+              496
+            ],
+            [
+              129,
+              120
+            ]
+          ]
+        },
+        "runtime_seconds": 3.21
+      },
+      "123": {
+        "seed": 123,
+        "inner_best_roc_auc": 0.824728,
+        "threshold_opt_f1": 0.105,
+        "best_params": {
+          "clf__learning_rate": 0.06103428098763377,
+          "clf__max_depth": 3,
+          "clf__min_child_weight": 3,
+          "clf__n_estimators": 276,
+          "clf__subsample": 0.85
+        },
+        "oof_metrics_t05": {
+          "threshold": 0.5,
+          "n": 5110,
+          "positives_true": 249,
+          "positives_predicted": 0,
+          "accuracy": 0.951272,
+          "balanced_accuracy": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "specificity": 1.0,
+          "roc_auc": 0.829064,
+          "pr_auc": 0.188455,
+          "mcc": 0.0,
+          "confusion_matrix": [
+            [
+              4861,
+              0
+            ],
+            [
+              249,
+              0
+            ]
+          ]
+        },
+        "oof_metrics_t_opt_f1": {
+          "threshold": 0.105,
+          "n": 5110,
+          "positives_true": 249,
+          "positives_predicted": 711,
+          "accuracy": 0.863014,
+          "balanced_accuracy": 0.701283,
+          "precision": 0.182841,
+          "recall": 0.522088,
+          "f1": 0.270833,
+          "specificity": 0.880477,
+          "roc_auc": 0.829064,
+          "pr_auc": 0.188455,
+          "mcc": 0.250431,
+          "confusion_matrix": [
+            [
+              4280,
+              581
+            ],
+            [
+              119,
+              130
+            ]
+          ]
+        },
+        "runtime_seconds": 3.5
+      },
+      "2024": {
+        "seed": 2024,
+        "inner_best_roc_auc": 0.822431,
+        "threshold_opt_f1": 0.12,
+        "best_params": {
+          "clf__learning_rate": 0.022810738929844372,
+          "clf__max_depth": 4,
+          "clf__min_child_weight": 5,
+          "clf__n_estimators": 318,
+          "clf__subsample": 0.7
+        },
+        "oof_metrics_t05": {
+          "threshold": 0.5,
+          "n": 5110,
+          "positives_true": 249,
+          "positives_predicted": 0,
+          "accuracy": 0.951272,
+          "balanced_accuracy": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "specificity": 1.0,
+          "roc_auc": 0.83841,
+          "pr_auc": 0.201347,
+          "mcc": 0.0,
+          "confusion_matrix": [
+            [
+              4861,
+              0
+            ],
+            [
+              249,
+              0
+            ]
+          ]
+        },
+        "oof_metrics_t_opt_f1": {
+          "threshold": 0.12,
+          "n": 5110,
+          "positives_true": 249,
+          "positives_predicted": 643,
+          "accuracy": 0.87593,
+          "balanced_accuracy": 0.706166,
+          "precision": 0.200622,
+          "recall": 0.518072,
+          "f1": 0.289238,
+          "specificity": 0.89426,
+          "roc_auc": 0.83841,
+          "pr_auc": 0.201347,
+          "mcc": 0.267668,
+          "confusion_matrix": [
+            [
+              4347,
+              514
+            ],
+            [
+              120,
+              129
+            ]
+          ]
+        },
+        "runtime_seconds": 4.34
+      },
+      "77": {
+        "seed": 77,
+        "inner_best_roc_auc": 0.844161,
+        "threshold_opt_f1": 0.115,
+        "best_params": {
+          "clf__learning_rate": 0.01606144110811901,
+          "clf__max_depth": 3,
+          "clf__min_child_weight": 3,
+          "clf__n_estimators": 267,
+          "clf__subsample": 0.85
+        },
+        "oof_metrics_t05": {
+          "threshold": 0.5,
+          "n": 5110,
+          "positives_true": 249,
+          "positives_predicted": 0,
+          "accuracy": 0.951272,
+          "balanced_accuracy": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "specificity": 1.0,
+          "roc_auc": 0.841346,
+          "pr_auc": 0.19419,
+          "mcc": 0.0,
+          "confusion_matrix": [
+            [
+              4861,
+              0
+            ],
+            [
+              249,
+              0
+            ]
+          ]
+        },
+        "oof_metrics_t_opt_f1": {
+          "threshold": 0.115,
+          "n": 5110,
+          "positives_true": 249,
+          "positives_predicted": 827,
+          "accuracy": 0.848532,
+          "balanced_accuracy": 0.73368,
+          "precision": 0.182588,
+          "recall": 0.606426,
+          "f1": 0.280669,
+          "specificity": 0.860934,
+          "roc_auc": 0.841346,
+          "pr_auc": 0.19419,
+          "mcc": 0.273204,
+          "confusion_matrix": [
+            [
+              4185,
+              676
+            ],
+            [
+              98,
+              151
+            ]
+          ]
+        },
+        "runtime_seconds": 3.57
+      }
+    },
+    "summary": {
+      "oof_metrics_t_opt_f1": {
+        "f1": {
+          "mean": 0.280132,
+          "std": 0.006038,
+          "min": 0.270833,
+          "max": 0.289238,
+          "values": [
+            0.282464,
+            0.277457,
+            0.270833,
+            0.289238,
+            0.280669
+          ]
+        },
+        "balanced_accuracy": {
+          "mean": 0.712539,
+          "std": 0.017255,
+          "min": 0.689946,
+          "max": 0.73368,
+          "values": [
+            0.731618,
+            0.689946,
+            0.701283,
+            0.706166,
+            0.73368
+          ]
+        },
+        "roc_auc": {
+          "mean": 0.838134,
+          "std": 0.004683,
+          "min": 0.829064,
+          "max": 0.841768,
+          "values": [
+            0.840081,
+            0.841768,
+            0.829064,
+            0.83841,
+            0.841346
+          ]
+        },
+        "mcc": {
+          "mean": 0.263226,
+          "std": 0.010353,
+          "min": 0.250431,
+          "max": 0.273628,
+          "values": [
+            0.273628,
+            0.251197,
+            0.250431,
+            0.267668,
+            0.273204
+          ]
+        }
+      },
+      "oof_metrics_t05": {
+        "f1": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "balanced_accuracy": {
+          "mean": 0.5,
+          "std": 0.0,
+          "min": 0.5,
+          "max": 0.5,
+          "values": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        "roc_auc": {
+          "mean": 0.838134,
+          "std": 0.004683,
+          "min": 0.829064,
+          "max": 0.841768,
+          "values": [
+            0.840081,
+            0.841768,
+            0.829064,
+            0.83841,
+            0.841346
+          ]
+        },
+        "mcc": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "runtime_seconds": 17.73
+  }
+}
